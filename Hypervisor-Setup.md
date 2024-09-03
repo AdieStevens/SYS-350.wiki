@@ -54,3 +54,19 @@ Ok, your virtual resources also need to communicate externally, we will do this 
 5. You will see in your Management Console which port is connected 
 6. Make sure you select which one is connected by hitting your `Space Bar`
 ![image](https://github.com/user-attachments/assets/814c1dd4-2979-44d4-b22c-7bc9242e419b)
+
+# Part 2
+
+**Configuring Datastores**
+
+After **Part 1** you should now be able to access your server via the web with the IP address you have given it. 
+
+1. In this web interface, on the left pane go to **Storage**
+2. Then click **New Database**
+3. Select all the defaults and give it a name (e.g: datastore2-super17)
+    * Also rename your first datastore to match your naming scheme 
+4. Then select this database and click **Datastore browser**
+5. In here create a new directory called **isos**
+6. Then upload pfsense and ubuntu isos to this directory
+7. If successfull should look like this: 
+![image](https://github.com/user-attachments/assets/f783ac9f-9c31-45fb-881e-f90cdf46b986)
