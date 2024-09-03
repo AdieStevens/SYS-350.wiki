@@ -19,3 +19,6 @@ Just as you've seen in classes before, where you've had your own LAN, we will cr
 **Part 4: Configuring your Firewall and Management System**
 
 Ok, your virtual resources also need to communicate externally, we will do this by creating a firewall with one leg on Freeman/CYBER and the other on your virtual LAN.
+
+
+# Lab Overview
