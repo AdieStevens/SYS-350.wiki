@@ -8,6 +8,7 @@ The rough steps you will take, document, and test include:
 * Configure the Management Network
 
 **Part 2: Configuration of Data Stores**
+
 Once ESXi is installed you will configure your extra disk as a repository for your Virtual Machines and ISOs
 
 **Part 3: Creating an Internal Virtual Network**
