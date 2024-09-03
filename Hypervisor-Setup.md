@@ -71,3 +71,7 @@ After **Part 1** you should now be able to access your server via the web with t
 7. If successfull should look like this: 
 
 ![image](https://github.com/user-attachments/assets/f783ac9f-9c31-45fb-881e-f90cdf46b986)
+
+#Part 3
+
+**Creating an Internal Virtual Network**
