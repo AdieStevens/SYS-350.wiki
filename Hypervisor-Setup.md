@@ -21,4 +21,32 @@ Just as you've seen in classes before, where you've had your own LAN, we will cr
 Ok, your virtual resources also need to communicate externally, we will do this by creating a firewall with one leg on Freeman/CYBER and the other on your virtual LAN.
 
 
-# Lab Overview
+# Part 1 
+
+**Create a bootable ESXi USB**
+
+1. First we wanted to download Rufus and run the installer
+2. Next we want to select our blank USB in Rufus
+3. Then we selected the ESXi ISO 
+4. Left all the defaults 
+5. Let Rufus format it 
+6. Select `yes` if Rufus ask you anything 
+
+**Installing ESXi on our SuperMicro**
+
+1. Plug in USB to the Super
+2. Browse to your Server console 
+3. Restart your server (fyi I was super17) 
+     *  "Set Power Reset" in KVMI/HTML5 
+4. Select the smallest disk
+5. Set root password 
+6. After installation was (hopefully) successful your server will reboot automatically 
+
+**Configure Network**
+
+1. Go to "Configure Management Network" 
+2. Hit `Enter` on `IPv4 Configuration` and type in your assigned IP and Gateway
+3. Go back and hit `Enter` on `DNS configuration` and type in your assigned DNS Addresses 
+![image](https://github.com/user-attachments/assets/b69a23a3-16be-43ba-9e26-ad601fc3f375)
+![image](https://github.com/user-attachments/assets/8d7fe78b-0c43-46d0-8ebb-6be70a121bd5)
+
