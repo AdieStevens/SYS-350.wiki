@@ -69,4 +69,5 @@ After **Part 1** you should now be able to access your server via the web with t
 5. In here create a new directory called **isos**
 6. Then upload pfsense and ubuntu isos to this directory
 7. If successfull should look like this: 
+
 ![image](https://github.com/user-attachments/assets/f783ac9f-9c31-45fb-881e-f90cdf46b986)
