@@ -99,3 +99,8 @@ Now we need to create a virtual port:
 ![image](https://github.com/user-attachments/assets/27beeb77-83c1-43bd-8894-665abb2b3e91)
 
 6. Now in your **Port group** console you can see your new virtual port is assigned to your new virtual switch. 
+
+# Part 4
+
+**Configuring your Firewall and Management System**
+
