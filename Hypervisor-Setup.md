@@ -50,3 +50,7 @@ Ok, your virtual resources also need to communicate externally, we will do this 
 ![image](https://github.com/user-attachments/assets/b69a23a3-16be-43ba-9e26-ad601fc3f375)
 ![image](https://github.com/user-attachments/assets/8d7fe78b-0c43-46d0-8ebb-6be70a121bd5)
 
+4. Now in the server room we had to plug an ethernet cable from our SuperMicro eth port 1 to switch
+5. You will see in your Management Console which port is connected 
+6. Make sure you select which one is connected by hitting your `Space Bar`
+![image](https://github.com/user-attachments/assets/814c1dd4-2979-44d4-b22c-7bc9242e419b)
