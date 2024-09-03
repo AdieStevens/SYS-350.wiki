@@ -75,3 +75,27 @@ After **Part 1** you should now be able to access your server via the web with t
 # Part 3
 
 **Creating an Internal Virtual Network**
+
+Now we need to create a virtual switch: 
+
+1. In the your servers console like before, go to **Networking**
+2. Then in at the top click **Virtual Switches**
+3. Then click **Add standard virtual switch**
+4. The name we gave it was **350-internal**
+5. Keep the defualts and select **ADD**
+
+![image](https://github.com/user-attachments/assets/af4bfc1e-0217-4333-a915-d251832469bb)
+
+**(Showing up as red because I already made it but came back to get a screenshot of what it would look like)**
+
+Now we need to create a virtual port:
+
+1. In the same **Networking** console go to the top and click **Port groups**
+2. Click **Add port group**
+3. Then we gave it the same name as our switch: **350-internal**
+4. Hit the drop down in the **Virtual switch** section and click your **350 Internal** switch
+5. Select add
+
+![image](https://github.com/user-attachments/assets/27beeb77-83c1-43bd-8894-665abb2b3e91)
+
+6. Now in your **Port group** console you can see your new virtual port is assigned to your new virtual switch. 
