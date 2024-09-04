@@ -104,3 +104,50 @@ Now we need to create a virtual port:
 
 **Configuring your Firewall and Management System**
 
+**Firewall (fw01)**
+
+1. On the left pane side go to **Virtual Machines**
+2. Then click **Create / Register VM**
+3. For out installation these were our VM Configurations we followed: 
+
+![image](https://github.com/user-attachments/assets/53de9732-e27d-4e8f-aad0-b82c622b4ca2)
+
+4. After that, power on your VM and I personally chose the default settings with everything 
+5. When you get launched in and see the main menu select **Option 8**
+6. Now in Shell type **passwd**
+7. Set your root password
+8. `Ctrl C` to exit back to menu
+9. Select **Option 2**  to configure IP addresses
+    * Select either WAN or LAN 
+10. When asked if you want to configure via DHCP select **NO**
+11. Then type in your given IP address with subnet (Only give a gateway to your WAN - No gateway for your LAN) 
+12. For gateway select yes for default
+13. Then select no for all other options
+
+![image](https://github.com/user-attachments/assets/66a52952-5a65-42f9-a2f5-67cc9440cbb7)
+
+**Management System (mgmt01)**
+
+1. Followed the following instructions below: 
+
+![image](https://github.com/user-attachments/assets/c9b660be-655b-44f9-9042-f2b4aacf65fd)
+
+![image](https://github.com/user-attachments/assets/7f5b89ab-57b8-4bb7-9302-73823a224b49)
+
+
+2. Now we need to finish up configuring our Firewall. We can do this through mgmt01 
+3. Browse to your gateway (LAN IP) 
+4. Now go through the wizard and change the follow values (If values are not listed below keep them as default) 
+   * Hostname: pf17
+   * Domain: adie.local
+   * Primary DNS Server: 1.1.1.1
+   * Unchecked **Unblock RFC1918 Private Networks**
+   * Secure your admin password 
+5. After your set these values and the rest leave defualt you should now have access to the internet: 
+
+![image](https://github.com/user-attachments/assets/9619d392-8ce6-4078-a845-3aa405660c22)
+
+
+**Snapshots**
+
+Take snapshots of your VMs when you are finished! This way if you mess up in the future you can revert back to when it worked! 
