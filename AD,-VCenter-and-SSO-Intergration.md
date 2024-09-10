@@ -7,7 +7,7 @@ In Milestone 2, we are going to attempt to complete all of the typically slow ho
 
 **Add Server 19 and VCSA ISOs to DataStore 2**
 
-On Datastore2-super17: 
+On Datastore2-superx: 
   * Go to your datastore browser, click into the ISOs folder
   * Select upload, then navigate to X:\ISOs\F24\SYS-350
   * Select & upload WinServer 2019 (‘server eval’) and VCSA ISOs
@@ -15,4 +15,18 @@ On Datastore2-super17:
 # Part 2 
 
 **DC1-350**
+
+1. Create/Register new VM
+2. Select your WinServer 2019 ISO 
+3. Specs: 
+  * Name: dc1-name
+  * OS Version: Microsoft Windows Server 2016 or later (64-bit) 
+  * Storage: Datastore2-superx
+  * CPU: 2 
+  * RAM: 8 GB
+  * HD: 90 GB
+  * Network adapter: VM Network (For now) 
+  * CD/CVD: Your Window Server ISO
+
+
 
