@@ -30,5 +30,8 @@ Specs:
 * Network adapter: VM Network (For now) 
 * CD/CVD: Your Window Server ISO
 
+Choose **Standard Eval Desktop Expierence** for your operating system 
 
+Choose **Custom Install**. Select drive avaliable
 
+Windows Server is now installing... wait
