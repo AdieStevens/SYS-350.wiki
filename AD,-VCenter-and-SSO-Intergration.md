@@ -17,7 +17,9 @@ On Datastore2-superx:
 **DC1-350**
 
 Create/Register new VM
+
 Select your WinServer 2019 ISO 
+
 Specs: 
 * Name: dc1-name
 * OS Version: Microsoft Windows Server 2016 or later (64-bit) 
