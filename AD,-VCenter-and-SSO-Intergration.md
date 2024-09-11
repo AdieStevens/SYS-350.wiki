@@ -115,3 +115,67 @@ Then create A and PTR records through powershell:
 Do the same for the rest of your records you want to create
 
 # Step 3: Vcenter Installation: 
+
+**Preperation**
+
+First in **mgmt01** we want to change our wired connection to the following to point to our dns: 
+
+![image](https://github.com/user-attachments/assets/8cc76e71-38ee-47f9-8d80-052227eadaf2)
+
+Then I powered off mgmt01 and mounted my VCDROM drive to our vmware iso: 
+
+![image](https://github.com/user-attachments/assets/736b1689-a394-4cd9-9a10-aa2ae5e3a84a)
+
+Then once powering back on I verified that my network connectivity worked: 
+
+![image](https://github.com/user-attachments/assets/140f0e56-8460-4585-a285-cd3c4c1f1f74)
+
+Next I went into my vcenter and made sure my esxi was synced with pool.ntp.org: 
+
+* Manage -> system -> Time $ Data -> Edit NTP Settings -> changed to the following: 
+
+![image](https://github.com/user-attachments/assets/39fc1266-b947-47f1-bc2b-ed0370f7a63b)
+
+**Now Preperation is done and we can install vcenter**
+
+**Stage One**
+
+First make sure mount is connected: 
+
+Then run the installer: 
+
+![image](https://github.com/user-attachments/assets/f99cb107-fc3c-46fe-9fa7-edca91be420a)
+
+Target: 
+
+![image](https://github.com/user-attachments/assets/ebb245af-5b41-4be2-8bab-c8e4203612b3)
+
+My "Super17.adie.local" did not work so I did my IP address, `192.168.3.217`, and it worked. 
+
+Click **yes** on certificate warning
+
+Setup name and password (**DO NOT** forget password) 
+
+![image](https://github.com/user-attachments/assets/3510bab9-856c-4740-9df3-d4808cf27e29)
+
+Size:
+  
+* Deployment Size: small
+* Storage Size: Default
+
+Database: 
+
+* Datastore2-superx
+* Enable Thin Disk Mode
+
+Network Settings: 
+
+![image](https://github.com/user-attachments/assets/ae96416c-3c56-4eda-b48d-445f1f9a2e3d)
+
+Select Finish and wait for stage 1 to **Complete**
+
+**Stage Two**
+
+
+
+
