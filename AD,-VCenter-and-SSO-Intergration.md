@@ -35,3 +35,83 @@ Choose **Standard Eval Desktop Expierence** for your operating system
 Choose **Custom Install**. Select drive avaliable
 
 Windows Server is now installing... wait
+
+When you reach this page: 
+
+![image](https://github.com/user-attachments/assets/5a4c244a-f5df-4dce-8548-4e076dee21f8)
+
+Hit `ctr+shift+f3` to enter audit mode
+
+Open powershell and type `sconfig`
+
+Press option 6 and install **ONLY** recommended updates. Then set updates to **manual** and time zone to **EST**
+
+Now we want to run our [sysprep](https://raw.githubusercontent.com/gmcyber/480share/master/ssh-prep.ps1) script. To do this in powershell run the following commands: 
+
+1. `wget https://raw.githubusercontent.com/gmcyber/480share/master/ssh-prep.ps1 -Outfile name.ps1`
+2. `ls` to confirm you got it 
+3. `Set-ExecutionPolicy RemoteSigned`
+4. `.\name.ps1`
+5. If it doesn't run try `Unblock-file .\name.ps1`
+
+There is a chance it might fail. Go into that script and just do one line at a time. 
+
+Next, install VMWare Tools
+* In esxi -> actions -> Guest OS -> Install VMWare Tools
+   * This mounts CD/DVD in Server 2019 and from there you can run setup64
+   * Do the typical installation
+
+Then **Poweroff**
+
+* Change network to 350 internal
+* Change CDROM to Host device
+* Take Snapshot called Base
+
+**Network Configuration**
+
+![image](https://github.com/user-attachments/assets/dee8e015-ef9a-448d-a48b-8e2c12047de7)
+
+After this we want to add ADDS/DNS with Management Tools 
+
+1. `Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools`
+2. `Install-ADDSForest -DomainName “adie.local”`
+3. Set **Forest** password
+
+After this your server will reboot
+
+**NOTE:** I was stuck on this for awhile because my fw01 was powered off... So don't make the same mistake as me
+
+After reboot you can do `Get-ADDomain` to see if your domain is working: 
+
+![image](https://github.com/user-attachments/assets/52a1230e-3cd4-4d34-8998-96e569408bd6)
+
+Next we want to **Add an Admin Domain user** to do so in powershell: 
+
+* `$pw = Read-Host -Prompt 'Enter a Password for this user' -AsSecureString`
+* `New-ADUser -Name adie-adm -AccountPassword $pw -Passwordneverexpires $true -Enabled $true`
+* `Add-ADGroupMember -Identity "Domain Admins" -Members adie-adm`
+* `Add-ADGroupMember -Identity "Enterprise Admins" -Members adie-adm`
+
+Then we need to create A and PTR Records for: 
+1. fw01: 10.0.17.2
+2. mgmt01: 10.0.17.100
+3. DC01: 10.0.17.4
+4. SuperX: 192.168.3.x
+5. vcenter: 10.0.17.3
+
+First we want to install DNS if not done so already
+
+* `Get-WindowsFeature | where {($_.name -like "DNS")}`
+* `Install-WindowsFeature DNS -IncludeManagementTools`
+
+Then create our reverse DNS zone creation: 
+
+* `Add-DnsServerPrimaryZone -Networkid "10.0.17.0/24" -ReplicationScope "Domain"`
+
+Then create A and PTR records through powershell: 
+
+* `Add-DnsServerResourceRecordA -Name "fw01-adie" -ZoneName "adie.local" -AllowUpdateAny -Ipv4Address "10.0.17.2" -TimeToLive 01:00:00 -CreatePtr`
+
+Do the same for the rest of your records you want to create
+
+# Step 3: Vcenter Installation: 
