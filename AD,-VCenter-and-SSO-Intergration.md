@@ -150,8 +150,6 @@ Target:
 
 ![image](https://github.com/user-attachments/assets/ebb245af-5b41-4be2-8bab-c8e4203612b3)
 
-My "Super17.adie.local" did not work so I did my IP address, `192.168.3.217`, and it worked. 
-
 Click **yes** on certificate warning
 
 Setup name and password (**DO NOT** forget password) 
@@ -176,6 +174,22 @@ Select Finish and wait for stage 1 to **Complete**
 
 **Stage Two**
 
+First you want to enter in your ntp server we configured earlier. At first this may not work, I simply just waited retyped in `pool.ntp.org` and it worked. 
 
+![image](https://github.com/user-attachments/assets/0f567a0c-d579-494a-99fc-b6c4e28c42ff)
+
+Next is **SSO Configuration**
+
+Type in domain your sso username and passowrd **DO NOT FORGET**
+
+Lastly **DO NOT** join CEIP. 
+
+**NOTE:** This did not work for me at first for one simple reason. While configuring my records in DNS I accidently set my vcenter record as "vcenter-adie" instead of "vcenter". Once I went back and changed that everything worked smoothly. I could of restarted the Stage 1 and enter "vcenter-adie.adie.local" but I wanted to save myself any more trouble that this might cause. 
+
+**Wait** about 15 minutes or so and it should finish up. 
+
+**Updating Vcenter**
+
+Once stage 2 is finished navigate to vCenter Server Getting Start page `https://vcenter.domain.local:443`
 
 
