@@ -237,3 +237,14 @@ Enter your user-adm credentials with the domain you want to join
 Reset your vcenter node. Vcenter will then go offline for awhile, just wait and refresh until you can connect again. 
 
 **Next** once you have rebooted. Go back into your vcenter.domain.local 
+
+Then set your domain as default (you may have to add it) 
+
+![image](https://github.com/user-attachments/assets/e4085690-1499-4882-8752-2d6cca82d0cd)
+
+Now back in the **Single Sign On** tab go to **Users and Groups**. Make sure your domain is select, then select **administrators groups** and click **edit** and add **Domain Admin** to the Current Members tab. This will allow your user-adm.domain.local to be able to sign into vcenter. 
+
+![image](https://github.com/user-attachments/assets/ab66b425-d510-485c-9434-b56914886f8e)
+
+
+
