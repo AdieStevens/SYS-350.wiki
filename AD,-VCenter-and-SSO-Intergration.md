@@ -190,6 +190,50 @@ Lastly **DO NOT** join CEIP.
 
 **Updating Vcenter**
 
-Once stage 2 is finished navigate to vCenter Server Getting Start page `https://vcenter.domain.local:443`
+Once stage 2 is finished navigate to your vmware appliance manager at `https://vcenter.domain.local:5480`
 
+Go to updates. Find the latest update and then select ‘stage and install it’. This will take awhile. Almost if not longer than actually installing vcenter. Once this is done you can navigate over to your main ui “https://vcenter.domain.local”
 
+In here you can see it updated and the version it is on: 
+
+![image](https://github.com/user-attachments/assets/6994e35f-8bdc-4643-8d40-83c38d7dd5e6)
+
+**Creating Data Center**
+
+Right click vcenter.domain.local and click create data center
+
+Name it whatever you like, in this instance I named it **SYS350**
+
+**Adding host**
+
+Right click on the newly created data center and select add host
+
+Give it a hostname or IP address in this case I did **super17.adie.local** 
+
+Enter root password
+
+Then keep the defaults for the rest **BUT** make sure keep lockdown mode is **disabled**
+
+Verify summary and finish
+
+**Assign Licenses**
+
+This is pretty straight forward 
+
+Click on **manage license** (there should be a warning tab at the top of your screen) 
+
+Then add a license for your vcenter host and your esxi host (these were given to us). 
+
+# Step 4: SSO Intergration
+
+**We want to join vcenter to our domain**
+
+**First** in vcenter go to: 
+
+Administration -> single sign on -> configuration -> Active Directory Domain -> Join AD
+
+Enter your user-adm credentials with the domain you want to join
+
+Reset your vcenter node. Vcenter will then go offline for awhile, just wait and refresh until you can connect again. 
+
+**Next** once you have rebooted. Go back into your vcenter.domain.local 
