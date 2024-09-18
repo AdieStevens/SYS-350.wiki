@@ -81,4 +81,106 @@ I personally did this through pfsense on **mgmt:**
 
 ![{ECEB7D2E-FA47-4AEB-87DC-C922ACE36C76}](https://github.com/user-attachments/assets/b82a5507-80dc-4d26-9645-43a0c85aa4fd)
 
-* LEFT OFF HERE: 
+
+**EVERYTHING** was left blank except the following: 
+
+1. Range: `10.0.17.100 - 10.0.17.245`
+2. DNS: `10.0.17.4`
+3. Check on "Enable DHCP server on LAN interface" 
+
+## Step 2: Create an Ubuntu VM
+
+Here I created a new virtual machine like I usually do. For Ubuntu I left the setup all default **except** the following: 
+
+1. Expand Hard Disk and select - Thin Provision
+2. CD - Point to ubuntu iso on your database
+
+Then powered on. Followed the default installation and set up an account called "deployer"
+
+From here if you go into terminal and do `ip addr` you can see that we got an IP from our DHCP
+
+Next we want to install Perl and VMtools. **NOTE:** This is not very straight forward in ubuntu. In order to do I did the following: 
+
+1. Installing VMtools from vcenter onto my ubuntu box
+2. Went into ubuntu terminal 
+3. `Sudo tar -zxvf “/media/deployer/VMware Tools?VMwareTools-10.3.24-18733523.tar.gz” -C /tmp`
+4. `Cd /tmp/vmware-tools-distrib`
+5. `Sudo ./vmware-install.pl`
+6. Select all **default** options
+7. `sudo apt-get update`
+8. `sudo apt install perl`
+9. Restarted VM to make sure VM-Tools were installed 
+10. Powered down
+11. Remove CD -> point to host device 
+12. Took a snapshot
+
+## Step 3: Conversion of VM to a template
+
+Right-click on the powered down ubuntu VM and select **Template -> Convert to Template**
+
+![image](https://github.com/user-attachments/assets/acf9fc59-3f99-4665-80ad-f9dab12ce1ec)
+
+Next go to "VM Customization Specifications" in shortcuts 
+
+In here I did the following (If I do not mention it in this list I left it default): 
+
+**Name:** Ubuntu-20.04-Specification
+
+**Target guest OS:** Linux
+
+**Classification:** Check off "Enter a name in the Clone/Deploy Wizard" 
+
+**Domain:** adie.local 
+
+**Time Zone:** America / New York / UTC 
+
+**Network:** Select Manual -> changed IPv4 to "Prompt user"
+
+**DNS:** 10.0.17.4
+
+**Overview: **
+
+![image](https://github.com/user-attachments/assets/e40278db-ce2e-4c35-b1b7-06b7c24f0e13)
+
+## Step 4: Create New VM from Template: 
+
+**This was pretty straight-forward**
+
+1. Created a VM from Template called Ubuntu-01-adie using my Ubuntu 22.04 template
+
+2. When deploying select "Customize the Operating System" -> Picked my "Ubuntu-22.04-Specifications"
+
+3. You will then be prompted for Computer name and IPv4 address 
+
+4. You can see in task below when it is completed: 
+
+![image](https://github.com/user-attachments/assets/0e79dc68-1546-466c-b9d8-3ce891417131)
+
+## Step 5: Create a Rocky VM -> Template -> Cloned VM
+
+So you are now doing the same thing as before but with Rocky. It is pretty straight forward pretty much do all the defaults **BUT AGAIN** thin provision hard disk and point to Rocky ISO
+
+**NOTE:** Rocky installation is a little different, but its pretty common sense. Create root password, user and select your hard disk as your drive on which to install from. 
+
+Install vmware tools through vcenter 
+
+Then go into your Rocky box and run the command: 
+
+`sudo yum install open-vm-tools`
+
+`reboot` just to ensure vmware tools are installed
+
+Poweroff -> remove cd -> point to host device -> snapshot
+
+**Converting to template:**
+
+Do the **SAME** thing as before but with different names obvouisly. 
+
+Wait for task to complete: 
+
+![image](https://github.com/user-attachments/assets/40130e85-93fe-4635-89f4-3d7d45255a55)
+
+Then boot it up to verify it is working and get your IP address: 
+
+
+
