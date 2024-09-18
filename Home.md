@@ -6,4 +6,6 @@
 
 [[ AD, VCenter and SSO Intergration ]]
 
+[[ Nested Virtualization and Templates ]]
+
 # Assessments:
