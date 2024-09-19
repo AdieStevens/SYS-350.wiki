@@ -180,7 +180,7 @@ Wait for task to complete:
 
 ![image](https://github.com/user-attachments/assets/40130e85-93fe-4635-89f4-3d7d45255a55)
 
-Then boot it up to verify it is working and get your IP address: 
+Then finally boot up to get your IPv4 address. 
 
 
 
