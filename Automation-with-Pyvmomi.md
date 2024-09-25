@@ -44,3 +44,6 @@ We have done this **100's** of times so I will just be adding a link to document
 
 ![image](https://github.com/user-attachments/assets/c7067493-9766-4c9d-add6-70cd106e1a95)
 
+## Interactive Session with Pyvmomi
+
+
