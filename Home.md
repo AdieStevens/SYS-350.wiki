@@ -8,4 +8,6 @@
 
 [[ Nested Virtualization and Templates ]]
 
+[[ Automation with Pyvmomi ]]
+
 # Assessments:
