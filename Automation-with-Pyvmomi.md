@@ -25,3 +25,7 @@ sudo snap install code -classic
 
 **Clone git repository**
 
+We have done this **100's** of times so I will just be adding a link to documentation below:
+
+[Git Documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
+
