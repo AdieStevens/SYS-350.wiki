@@ -5,7 +5,7 @@ Any systems administration activity that is characterized by a good deal of poin
 You will need to brush off your python skills!
 
 
-## Prerequsites for Lab
+## Part 1: Prerequsites for Lab
 
 **pvymomi installation**
 
@@ -23,9 +23,24 @@ pip3 install pyvim
 sudo snap install code -classic
 ```
 
+## Part 2: Cloning Git and Open Directory via VSC
+
 **Clone git repository**
 
 We have done this **100's** of times so I will just be adding a link to documentation below:
 
 [Git Documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
+
+**Opening Repo with VSC**
+
+1. Find your cloned repository in your file browser
+2. Right-Click and open with "Visual Studio Code" (Might take a little the first time) 
+
+![image](https://github.com/user-attachments/assets/3d854a9e-2cbc-4627-82ad-1cb68b4804ab)
+
+3. In here click one of your files in your repository (**NOTE:** If you are on welcome page then do your first commit with README.md) 
+4. Then in the bottom tool bar you can see a tab called "Terminal" - Click that and drag screen up 
+5. Now you are in your terminal and can run commands: 
+
+![image](https://github.com/user-attachments/assets/c7067493-9766-4c9d-add6-70cd106e1a95)
 
