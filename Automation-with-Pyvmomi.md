@@ -52,4 +52,4 @@ All commands can be find in this interactive session can be found [here](https:/
 
 ## Part 4: Custom Python Script with Pyvmomi
 
-**For this part of our lab we had to create our own python script that met the following requirements **
+**For this part of our lab we had to create our own python script that met the following requirements**
