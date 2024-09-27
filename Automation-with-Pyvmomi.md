@@ -49,3 +49,7 @@ We have done this **100's** of times so I will just be adding a link to document
 In this part we watched a short simple video provided by our professor. It was a short interactive session using pyvmomi to connect to our vcenter server. 
 
 All commands can be find in this interactive session can be found [here](https://github.com/AdieStevens/SYS-350/blob/main/Milestone_4/vConnect_Start.txt). This gave us a little base foundation to work with when creating our own custome script. 
+
+## Part 4: Custom Python Script with Pyvmomi
+
+**For this part of our lab we had to create our own python script that met the following requirements **
