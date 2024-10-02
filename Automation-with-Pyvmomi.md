@@ -54,7 +54,7 @@ All commands can be find in this interactive session can be found [here](https:/
 
 **For this part of our lab we had to create our own python script that met the following requirements:**
 
-**Requirement 1: ** Read your vmware username and vcenter hostname from a file.
+**Requirement 1:** Read your vmware username and vcenter hostname from a file.
 
 **Requirement 2:**  Provide data from your current pyvmomi session.  This must include DOMAIN/username, vcenter server and your source IP address.
 Pull the domain/username and source ip from the connection information and vcenter_server can be the variable you read from your configuration file.
