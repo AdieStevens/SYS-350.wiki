@@ -52,4 +52,19 @@ All commands can be find in this interactive session can be found [here](https:/
 
 ## Part 4: Custom Python Script with Pyvmomi
 
-**For this part of our lab we had to create our own python script that met the following requirements**
+**For this part of our lab we had to create our own python script that met the following requirements:**
+
+**Requirement 1: ** Read your vmware username and vcenter hostname from a file.
+
+**Requirement 2:**  Provide data from your current pyvmomi session.  This must include DOMAIN/username, vcenter server and your source IP address.
+Pull the domain/username and source ip from the connection information and vcenter_server can be the variable you read from your configuration file.
+
+**Requirement 3:** Create a search function that filters all vms in vcenter by name. If no filter is added, return all VMs
+
+**Requirement 4:** For each VM returned, provide the following meta-data
+
+* VM Name
+* Power State
+* Number of CPUs
+* Memory in GB
+* IP Address (don't forget to add vmware tools to pf and any other "on" system that does not have an IP address returned.
