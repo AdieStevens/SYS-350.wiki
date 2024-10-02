@@ -68,3 +68,7 @@ Pull the domain/username and source ip from the connection information and vcent
 * Number of CPUs
 * Memory in GB
 * IP Address (don't forget to add vmware tools to pf and any other "on" system that does not have an IP address returned.
+
+You can find my final script [here](https://github.com/AdieStevens/SYS-350/blob/main/Milestone_4/adie_menu.py)
+
+You can also view my [video](https://drive.google.com/file/d/1hOnl3H3Q24wJjF8JmZLISrk3RbUcnUtH/view?usp=sharing) that goes over all of me code. 
