@@ -151,3 +151,8 @@ Now we need to create a virtual port:
 **Snapshots**
 
 Take snapshots of your VMs when you are finished! This way if you mess up in the future you can revert back to when it worked! 
+
+
+## Reflection
+
+This lab was super straight forward as long as I took my time. There were a few times where I would try to run through the directions and that is where I would find trouble, as long as I took my time, followed directions slowly and took a note of whatever I did I was fine. The only situation I ran into this lab was deploying my FW VM (it kept failing to launch when I powered on my VM). To solve this I simply just went back and selected all the defaults. 
