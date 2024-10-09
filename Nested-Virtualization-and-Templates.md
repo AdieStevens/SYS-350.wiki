@@ -183,4 +183,6 @@ Wait for task to complete:
 Then finally boot up to get your IPv4 address. 
 
 
+## Reflection
 
+This lab wasn't neccassarily hard but it did take some time. I had some problems installing VM Tools on different Operating Systems. All it took to solve this was simply a quick google search (e.g: How to install vmtools on Ubuntu Version x.x).  I also ran into trouble getting an IP address from my DHCP server on my rocky clone, instead of setting my own custome IP. I did the same thing as my ubuntu template (which got its own IP), but for some reason it wasn't working. When I cloned my rocky VM it even prompted me for an IP address which means the template was set to custome which is what I wanted. I never did figure out why this happened, BUT, my clone still got a valid IP from my DHCP server so I wasn't too mad about it because it was still connected to my environment. 
