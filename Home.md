@@ -10,4 +10,5 @@
 
 [[ Automation with Pyvmomi ]]
 
+[[ Storage and Roles ]] 
 # Assessments:
