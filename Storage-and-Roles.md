@@ -107,5 +107,7 @@ We can see if we login as Bob he cannot take a snapshot:
 ![image](https://github.com/user-attachments/assets/b54fbb58-2c1f-4c89-8a9a-20e2304a03c8)
 
 
+## Review: 
 
+Go over IP issue with mounting and propagating to children
 
