@@ -132,6 +132,17 @@ Ok, we've decided that the ‘Virtual Machine’ console user role has far too m
  
 ## Review: 
 
-Go over IP issue with mounting and propagating to children
+First I want to apologize for the semi-blurry pictures. Sometimes my greenshot would take a good one then others it would come out blurry... Anways; 
+
+Overall this was a very quick and straight forward lab. I only ran into two troubles that were quickly solved when problem was found. 
+
+**1. Wrong IP address to the NFS Server:**
+
+This sent me down a rabbit hole because the error came back as "NFS Server Denied the Mount" making me believe it was not on my end... All it took was a classmate looking over and saying that I was using the wrong address.
+
+**2. Selecting Propagate to Children in Permissions**
+
+At first my permissions were not working. I was not finding the VMs I placed in my specified folder. The problem was when defining the permissions on each folder I did not select **"Propagate to Children"**. Once this was selected everything worked like it was suppose to.  
+
 
 
