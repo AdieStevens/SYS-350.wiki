@@ -106,8 +106,32 @@ We can see if we login as Bob he cannot take a snapshot:
 
 ![image](https://github.com/user-attachments/assets/b54fbb58-2c1f-4c89-8a9a-20e2304a03c8)
 
+Our **next** goal was to figure oout how to clone the vm console user role, rename it then edit this cloned role so that whoever it is assigned to will not be able to perform power operations. Change the permissions for share-vms so that the restricted user groups gets this newly created rule. 
+Ok, we've decided that the ‘Virtual Machine’ console user role has far too much power. Figure out how to clone
 
+**First** we want to: 
+1. Go to **administrator**
+2. Roles 
+3. Find **Vm Console user** role
+4. Click **Clone**
+5. Give this clone a new name; **VM Console No Power User**
+6. Go **back** into the **Roles list** and find this new role then click **edit**
+7. Go to **Virtual Machines** on the left pane. Then select **Show Selected** so you only see what has been turned on for this role. 
+8. Then **unselect** the power options:
+
+![image](https://github.com/user-attachments/assets/0b3282a1-0b88-4191-ab52-c021dd8658c6)
+
+9. Now go back and change the **permissions** on our**shared-vms folder** deleting the old sys350-restricted--user role and adding a new one with the following role: 
+
+![image](https://github.com/user-attachments/assets/8ae996de-88a6-4270-b3ad-a3d2df615284)
+
+10. Now if we long in with **Charlie** we will be able to access this shared vm **BUT** will not be able to power on or off
+
+![image](https://github.com/user-attachments/assets/fac83758-38be-46ec-a305-b3f508133478)
+
+ 
 ## Review: 
 
 Go over IP issue with mounting and propagating to children
+
 
