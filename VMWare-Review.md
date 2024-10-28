@@ -22,3 +22,15 @@
 
 ## Adding DMZ and MGMT Networks on Host
 
+I did this part following part 3 of our [Hypervisor Setup](https://github.com/AdieStevens/SYS-350/wiki/Hypervisor-Setup) Lab
+
+Then went over to vcenter hit edit on my fw01-adie settings and added them as network adapters: 
+
+![image](https://github.com/user-attachments/assets/8605a185-2cc2-4e1b-8ad7-12b42fa73495)
+
+Then went back into my pfsense console and typed option 1 to confirm I have **em2** and **em3**
+
+![image](https://github.com/user-attachments/assets/bcc27248-6025-4f2e-ae70-59fbee803526)
+
+When configuring these firewalls I followed this 
+[part 4](https://github.com/AdieStevens/SYS-350/wiki/Hypervisor-Setup) of the hypervisor setup
