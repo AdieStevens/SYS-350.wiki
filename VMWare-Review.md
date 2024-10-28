@@ -91,11 +91,30 @@ This was super easy. I just followed the steps above, again from [here](https://
 
 ## Configure Firewall Settings:
 
-*** Allow both DMZ and MGMT to access the Internet**
+**For our firewall settings we want to create the following rules:**
 
-**Allow MGMT and LAN to access DMZ**
+* Allow both DMZ and MGMT to access the Internet
 
-**But, not vice versa (DMZ should not be able to initiate connections to MGMT and LAN)**
+* Allow MGMT and LAN to access DMZ 
 
-**Allow web (80,443) from anywhere to DMZ**
+* But, not vice versa (DMZ should not be able to initiate connections to MGMT and LAN)
 
+* Allow web (80,443) from anywhere to DMZ
+
+Here is what each network adapters rules looked like:
+
+**LAN:**
+
+![image](https://github.com/user-attachments/assets/5726a2cd-1ab4-4e71-a9cc-f80c96d9e3af)
+
+**MGMT:**
+
+![image](https://github.com/user-attachments/assets/7d9971e6-2fec-4522-9125-ada0708e9d75)
+
+**DMZ:**
+
+![image](https://github.com/user-attachments/assets/45f02f3f-f42b-496b-bbe3-c9a415e2a8bc)
+
+**IMPORTANT FIREWALL NOTE:**
+
+ORDER DOES MATTER. Make sure you put any blocking rules above allow rules. 
