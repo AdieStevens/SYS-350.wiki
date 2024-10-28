@@ -41,7 +41,61 @@ Then here are my newly created interfaces:
 
 ## Cloning Rocky Template to 2 New servers: 
 
-**We want to do the following with these two new servers: 
+**We want to do the following with these two new servers**
 
-1. **
+**1. Cloning:**
+
+I followed [part 2](https://github.com/AdieStevens/SYS-350/wiki/Nested-Virtualization-and-Templates#part-2-templates-convert-vm-to-template--then-clone) of our Nest Virtualization and Templates lab. 
+
+**2. Place on DMZ Network:**
+
+Just did this after vm was deployed by editing settings and changing network adapter from **350 internal** to **dmz-350**
+
+**3. Configure Apporpiate IP addresses/settings**
+
+You can find my addresses in my network chart at the beginning of this documentation. I did this while deploying
+
+**4. Install Apache:**
+
+**BEFORE** I could install apache I had to create a DMZ firewall rule to allow traffic to the internet because by default new opt1 adapters block all traffic. 
+
+![image](https://github.com/user-attachments/assets/1600ba6e-ef0f-4b34-925c-c3328b59235c)
+
+After this was done I ran the following: 
+
+
+```
+#Install apache
+sudo dnf update -y
+sudo dnf install httpd -y
+sudo systemctl enable httpd
+sudo systemctl start httpd
+sudo systemctl status httpd 
+
+#Configure Webpage
+cd /var/www/html
+sudo vi index.html
+# Then just type my name and hostname
+
+#Configure Firewall
+Sudo firewall-cmd –permanent –add-service=http
+Sudo firewall-cmd –permanent –add-service=https
+Sudo firewall-cmd –reload
+```
+
+Then I followed these EXACT same steps for web02-adie just changing the IP address by 1
+
+## Clone Ubuntu Template for 2 New servers
+
+This was super easy. I just followed the steps above, again from [here](https://github.com/AdieStevens/SYS-350/wiki/Nested-Virtualization-and-Templates#part-2-templates-convert-vm-to-template--then-clone). However, no need for internet access yet so I just gave them there respective IP addresses and hostnames then I was all set. 
+
+## Configure Firewall Settings:
+
+*** Allow both DMZ and MGMT to access the Internet**
+
+**Allow MGMT and LAN to access DMZ**
+
+**But, not vice versa (DMZ should not be able to initiate connections to MGMT and LAN)**
+
+**Allow web (80,443) from anywhere to DMZ**
 
