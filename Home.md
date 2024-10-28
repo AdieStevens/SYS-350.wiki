@@ -11,4 +11,7 @@
 [[ Automation with Pyvmomi ]]
 
 [[ Storage and Roles ]] 
+
+[[ VMWare Review ]]
+
 # Assessments:
