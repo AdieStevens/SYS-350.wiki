@@ -118,3 +118,27 @@ Here is what each network adapters rules looked like:
 **IMPORTANT FIREWALL NOTE:**
 
 ORDER DOES MATTER. Make sure you put any blocking rules above allow rules. 
+
+## User / Roles
+
+For this last section I did the following:
+
+
+1. In AD Created two new groups - webdev & sysadmin
+
+2. Put 2 users in each of those groups:
+
+**webdev:** Bob & Charlie
+**sysadmin:** Alice & Max 
+
+3. Created two new folders called "sysadmin" and "webdev" then I put the new vms created in their respective folder: 
+
+![image](https://github.com/user-attachments/assets/78c6d644-e709-410c-88f9-f27e95fd3260)
+
+4. Created vcenter role that webdev group can only access web01 and web02. 
+
+Did this by following this Task 2, Part 2 of this [lab](https://github.com/AdieStevens/SYS-350/wiki/Storage-and-Roles#task-2---part-2)
+
+5. Created vcenter permission that sysadmin group can only access web01, web02, monitor01 and backup01. 
+
+Did the same thing as above 
