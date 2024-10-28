@@ -142,3 +142,22 @@ Did this by following this Task 2, Part 2 of this [lab](https://github.com/AdieS
 5. Created vcenter permission that sysadmin group can only access web01, web02, monitor01 and backup01. 
 
 Did the same thing as above 
+
+## Review
+
+This lab was not bad but I did run into a few issues: 
+
+**1. New networks did not have internet connectivity:** 
+
+By default the two new networks I added (MGMT & DMZ) did not have internet connectivity. This took me awhile to figure out why but it was because when adding new opt1 & 2 adapters they block all traffic. To get around this I just created a new rule in pfsense to allow all traffic. 
+
+**2. Not able to sign into vcenter**
+
+I had to reboot my server and when I did it left my AD. To fix this I just had to follow the indentity sources part of this [lab](https://github.com/AdieStevens/SYS-350/wiki/AD,-VCenter-and-SSO-Intergration). Then I rejoined my AD and I was able to log back into vcenter. 
+
+**3. Licensing Issue:**
+
+License expired halfway through lab. Pretty self explanatory how that would cause issues. 
+
+
+
