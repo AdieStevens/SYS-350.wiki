@@ -34,3 +34,14 @@ Then went back into my pfsense console and typed option 1 to confirm I have **em
 
 When configuring these firewalls I followed this 
 [part 4](https://github.com/AdieStevens/SYS-350/wiki/Hypervisor-Setup) of the hypervisor setup
+
+Then here are my newly created interfaces: 
+
+![image](https://github.com/user-attachments/assets/b39dedd1-4cec-4a11-ad60-6fcda99cbcc1)
+
+## Cloning Rocky Template to 2 New servers: 
+
+**We want to do the following with these two new servers: 
+
+1. **
+
