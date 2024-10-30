@@ -14,4 +14,6 @@
 
 [[ VMWare Review ]]
 
+[[ OpenStack Deploy ]]
+
 # Assessments:
