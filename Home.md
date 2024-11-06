@@ -16,4 +16,5 @@
 
 [[ OpenStack Deploy ]]
 
+[[ Openstack Tutorials ]]
 # Assessments:
