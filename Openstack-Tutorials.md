@@ -108,20 +108,175 @@ The Admin menu on the left is grouped into five sections:
 
 The Identity menu on the left is grouped into six sections:
 
-1. Domains provides acces to domains.
+1. **Domains** provides access to domains.
 
-2. Projects provides access to project accounts.
+2. **Projects** provides access to project accounts.
 
-3. Users provides access to user accounts.
+3. **Users** provides access to user accounts.
 
-4. Groups provides access to user groups.
+4. **Groups** provides access to user groups.
 
-5. Roles provides access to user roles.
+5. **Roles** provides access to user roles.
 
-6. Application Credentials provides access to application credentials.
+6. **Application** Credentials provides access to application credentials.
 
 **Example:** To list all roles, navigate to **Identity -> Domains:** 
 
 **I HAVE NOT** set up a domain yet nor enabled domains yet so this is not a section. 
 
 ## Templates:
+
+**Manage Images:**
+
+To upload an image we executed the following command: 
+
+```
+microstack.openstack image create --disk-format qcow2 --min-disk 8 --min-ram 512 --file ~/Downloads/focal-server-cloudimg-amd64-disk-kvm.img --private ubuntu-focal
+```
+
+![image](https://github.com/user-attachments/assets/6788704c-cf41-4692-bc34-74d8ba3ef968)
+
+To the list all images we ran the following command: 
+
+```
+Microstack.openstack image list
+```
+As you can see our new image is there:
+
+![image](https://github.com/user-attachments/assets/ff6190d2-f2d7-4665-8438-5846c58adf49)
+
+**Manage Images Through OpenStack Dashboard:**
+
+Navigate to Admin → Compute → Images and click the Create Image button on the right:
+
+To upload the image to Glance, fill in the form as follows:
+
+1. Image Name - Type ubuntu-focal
+
+2. File - Click Browse and find the focal-server-cloudimg-amd64-disk-kvm.img file in your Downloads directory
+
+3. Format - Select QCOW2 - QEMU Emulator
+
+4. Minimum Disk (GB) - Type 8
+
+5. Minimum RAM (MB) - Type 512
+
+6. Visibility - Choose Privat
+
+**NOTE:** Obvisouly these images will change in size, visibility, etc... depending on what you are creating it for. This is just a basic example. 
+
+Then click **Create Image** button:
+
+![image](https://github.com/user-attachments/assets/a4db764e-0197-4237-a70e-61c07a54980c)
+
+**Manage Flavors:**
+
+To create a flavor, execute the following command: 
+
+```
+microstack.openstack flavor create --ram 1024 --disk 10 --vcpus 1 myflavor
+```
+
+![image](https://github.com/user-attachments/assets/abb3d67d-e647-4eb6-b37d-a186f829e147)
+
+To list all flavors: 
+
+```
+Openstack flavor list
+```
+
+![image](https://github.com/user-attachments/assets/1361c3cb-e484-4746-8966-c7467d02f2d9)
+
+**Manage Flavors in OpenStack Dashboard:**
+
+Navigate to **Admin → Compute → Flavors** and click the **Create Flavor** button on the right:
+
+To create the flavor, fill in the form as follows:
+
+1. Name - Type myflavor1
+
+2. VCPUS - Type 1
+
+3. RAM (MB) - Type 1024
+
+4. Root Disk (GB) - Type 10
+
+Then click the Create Flavor button:
+
+![image](https://github.com/user-attachments/assets/84ffe88f-c986-4839-9ff0-d6dec3812101)
+
+## Identities: 
+
+**Manage Domains:**
+
+To Create domain: 
+
+```
+microstack.openstack domain create adiedomain
+```
+
+![image](https://github.com/user-attachments/assets/bd96715a-b917-41e0-91f0-871fb880477b)
+
+To list domains: 
+
+```
+microstack.openstack domain list
+```
+
+![image](https://github.com/user-attachments/assets/24cf29b2-d7f7-4bdf-9855-3f25b3a08057)
+
+**How to** create a new admin user that will be able to manage its identities through the OpenStack dashboard: 
+
+```
+microstack.openstack user create --domain adiedomain --password password admin
+
+microstack.openstack role add --domain mydomain --user-domain adiedomain --user admin admin
+```
+
+![image](https://github.com/user-attachments/assets/820f75d4-e215-4f65-a00e-8cd78a719c58)
+
+Before continuing we first we needed to enable domains in our openstack to do that we went here: 
+
+```
+Sudo nano /var/snap/microstack/common/etc/horizon/local_settings.d/_05_snap_tweaks.py
+```
+
+Then added the following line: 
+
+```
+# Enable Multi Domain
+OPENSTACK_KEYSTONE_MULTIDOMAIN_SUPPORT = True
+```
+
+![image](https://github.com/user-attachments/assets/6705639a-e8a6-4ae3-ba04-e4bb4b52eba5)
+
+Then: 
+
+```
+sudo snap restart microstack.horizon-uwsgi 
+```
+
+After restart, if you log out of your current session in OpenStack and log back in there will be a domain option to specify during login: 
+
+**Domain:** adiedomain
+
+**Username:** Admin
+
+**Password:** <password>
+
+**Manage Roles:**
+
+To create a role 
+
+```
+Microstack.openstack role create _member_
+```
+
+![image](https://github.com/user-attachments/assets/ae160eb8-37cb-445a-bde9-cf248802197b)
+
+
+To list roles
+
+```microstack.openstack role list```
+
+
