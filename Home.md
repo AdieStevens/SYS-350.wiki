@@ -17,4 +17,6 @@
 [[ OpenStack Deploy ]]
 
 [[ Openstack Tutorials ]]
-# Assessments:
+
+[[ Hyper-V ]]
+
