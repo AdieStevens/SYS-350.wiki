@@ -1,5 +1,3 @@
-# Assignments: 
-
 # Labs:  
 
 [[ Hypervisor Setup ]]
