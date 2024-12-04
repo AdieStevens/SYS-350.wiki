@@ -105,3 +105,31 @@ Then first I configured my interfaces to the following:
 Then next I created a new password for myself. 
 
 **Creating a New Windows 11 VM**
+
+Same thing as before but instead we are selecting our windows 11 ISO and using the following settings: 
+
+![{70AAAA85-EFB7-410F-BFBB-3639E290D933}](https://github.com/user-attachments/assets/6ccdc7ad-360e-43ad-bdb4-4f5c3ccbfd64)
+
+**NOTE:** This kept failing for me. I fixed it by changing the Network Adapter to my WAN Adapter, booted it back up then I was in the install manager. Once here I changed it back to my LAN and it worked just fine. 
+
+**ALSO** if you get prompted to sign into windows you can hit `shift+f10` then when command prompt opens type `OOBE\BYPASSNRO` this will bypass any of the microsoft sign in options so you can get into your windows machine. 
+
+After this you will be prompted to create a username and password. Once this is done you want to configure your internet settings, sense it is on your LAN Adapter I changed my static IPv4 settings to the following: 
+
+**IPv4:** 10.0.5.20 
+
+**Subnet:** 255.255.255.0
+
+**Gateway:** 10.0.5.2
+
+**DNS:** 192.168.4.4
+
+**Alternative DNS:** 192.168.4.5
+
+After that I had internet access: 
+
+![{26E0FAC4-4236-46A6-AD89-4D700F1940BF}](https://github.com/user-attachments/assets/c0f20973-e6b2-42f4-9c9a-61c5edb0b3dd)
+
+## Review: 
+
+This lab was actually not too bad. Hyper-V Manager was super easy to work with, there was a couple hiccups here and there but all it look was a quick google search and my problems were solved. I am not going to review the problems I have again because any problems I had were addressed in my documentation above. 
