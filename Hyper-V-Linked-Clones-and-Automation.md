@@ -46,3 +46,8 @@ echo "remove git repo and then issue a shutdown - h now"
 
 This script was taken from [here](https://github.com/gmcyber/480share/blob/master/hyperv-ubuntu-sealer.sh)
 
+So we want to download this script locally and run it: 
+
+![image](https://github.com/user-attachments/assets/7108926b-09e7-402f-a3d4-6570fb576289)
+
+
