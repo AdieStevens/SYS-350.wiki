@@ -153,3 +153,14 @@ Now I have a running clone rocky with screenshots of the difference of propertie
 
 ![image](https://github.com/user-attachments/assets/4c1651db-ce3d-4ee5-a899-894046bf1d14)
 
+## Reflection: 
+
+**Lab Reflection:** I actually really liked working in Hyper-V it was a really smooth process for me the only bumps in the road I had were always with some sort of firmware settings but all it took was a quick google search to resolve. 
+
+**Automation Reflection**
+
+vCenter + adhoc pyvomi automation was fun and very powerful. There was really no limit as to what you could automate to make your life easier. It was a little time consuming with some of the automation we were working on but with experience in python I was able to pick it up. 
+
+We did not do much with Hyper-V Automation. With what we did do it was very very simple one liner commands that got the job done.
+
+As to compare the two it is a little tricky because I we got a lot more practice with vCenter automation then we did with Hyper-V Automation so I could not really pick one a favor over the other. If I had to choose I would go with vCenter just solely because I have more practice with the automation process. 
