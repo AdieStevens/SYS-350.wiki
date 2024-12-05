@@ -102,20 +102,54 @@ Now if we look at the attributes of our sonofubuntu.vhdx you will notice a big d
 
 Now first we want to do some simple automation: 
 
-1. Stop sonofubuntu: 
+**1. Stop sonofubuntu:** 
 
 ![image](https://github.com/user-attachments/assets/e2d4c169-b807-4281-b07a-e6e1efed7739)
 
-2. Take a checkpoit tof sonofubuntu called "snapshot1"
+**2. Take a checkpoit tof sonofubuntu called "snapshot1"**
 
 ![image](https://github.com/user-attachments/assets/7209665f-4452-4b78-ad92-fb5779563de0)
 
-3. Start sonofubuntu: 
+**3. Start sonofubuntu:**
 
 ![image](https://github.com/user-attachments/assets/363bebce-e947-4fd5-a630-99e5a0b53e86)
 
-4. switch sonofubuntu to another network (Previously on WAN): 
+**4. switch sonofubuntu to another network (Previously on WAN):**
 
 ![image](https://github.com/user-attachments/assets/33131a25-d93d-4c3b-abb7-745c025fe031)
 
+**5. Create a new Base VM using an OS that is not Ubuntu.**
+**Research & write a script to automate the creation of a Linked Clone of your new OS base image using Powershell. Provide a screenshot of your successful script/command(s) and a screenshot of your running OS and the virtual properties of your child disk**
+
+First I created a new parent disk like I did before but with a new virtual machine. I chose Rocky as it is the only one I had not done here. 
+
+Here is my summary and settings for my new parent rocky machine: 
+
+![image](https://github.com/user-attachments/assets/ebdee34e-d9d9-4f16-ba39-0d40e95053a0)
+
+After this was done and I installed rocky I created a snapshot and changed the attributes to read only then I was ready to begin my automated process. 
+
+**First** we want to create a new virtual difference disk with the parent value being the base rocky disk we created: 
+
+![image](https://github.com/user-attachments/assets/e74e50f0-008f-4206-9bb0-e2f101574184)
+
+**Next** we want to create the vm that I called "rocky-clone" that uses that difference disk as an existing disk: 
+
+![image](https://github.com/user-attachments/assets/a76afad4-078d-4b7f-8b11-15e1977598f6)
+
+**Finally** I just needed to turn off secure boot or else it would not boot:
+
+![image](https://github.com/user-attachments/assets/eda8813e-aa9f-463d-9779-3d922a3220c1)
+
+Now I have a running clone rocky with screenshots of the difference of properties in the two disks we created: 
+
+![image](https://github.com/user-attachments/assets/eaa497af-bef5-4d8f-9aac-299f1dd36931)
+
+**Parent**
+
+![image](https://github.com/user-attachments/assets/4aa3d601-a8b0-427d-bbfb-cdadabab884c)
+
+**Child**
+
+![image](https://github.com/user-attachments/assets/4c1651db-ce3d-4ee5-a899-894046bf1d14)
 
