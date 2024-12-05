@@ -155,7 +155,9 @@ Now I have a running clone rocky with screenshots of the difference of propertie
 
 ## Reflection: 
 
-**Lab Reflection:** I actually really liked working in Hyper-V it was a really smooth process for me the only bumps in the road I had were always with some sort of firmware settings but all it took was a quick google search to resolve. 
+**Lab** 
+
+I actually really liked working in Hyper-V it was a really smooth process for me the only bumps in the road I had were always with some sort of firmware settings but all it took was a quick google search to resolve. 
 
 **Automation Reflection**
 
